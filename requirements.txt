@@ -1,0 +1,31 @@
+# =====================================================================
+# 375 Final Project – unified requirements
+# Install with:
+#   pip install -r requirements.txt
+# Then install ED-DPM in editable mode:
+#   pip install -e ED-DPM/
+# =====================================================================
+
+# --- PyTorch (CUDA 12.6) ---
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch>=2.0.0
+torchvision>=0.15.0
+
+# --- ED-DPM core dependencies (from ED-DPM/setup.py) ---
+blobfile>=1.0.5
+tqdm>=4.65.0
+
+# --- NSD analysis dependencies ---
+numpy>=1.24.0
+Pillow>=9.5.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+pandas
+scipy
+scikit-learn
+xarray
+gdown
+
+# --- Extras from eddpm_nsd workflow ---
+torchsummary>=1.5.1
+wandb>=0.15.0
