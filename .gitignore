@@ -87,6 +87,10 @@ outputs/
 runs/
 data/
 
+# BBScore
+bbscore_data/
+bbscore_public/
+
 # Logs and temp
 *.log
 logs/

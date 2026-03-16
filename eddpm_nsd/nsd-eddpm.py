@@ -128,6 +128,7 @@ class EDDPMClassifierFeatures(nn.Module):
         defaults = classifier_defaults()
         defaults["image_size"] = 256
         self.classifier: nn.Module = create_classifier(**defaults)
+        print(f"Classifier")
 
         if checkpoint_path is not None:
             state_dict = torch.load(

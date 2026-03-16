@@ -1,0 +1,273 @@
+(.venv) ubuntu@ip-172-31-21-48:~/375_final_project/eddpm_nsd$ python nsd-eddpm.py --run-nsd --device cuda
+Device: cuda
+
+Loaded NSD data for subj01  —  keys: ['image_data', 'brain_data', 'voxel_metadata', 'image_metadata']
+  image_data[train]: (1000, 425, 425, 3)
+  image_data[val]: (1000, 425, 425, 3)
+  image_data[test]: (1000, 425, 425, 3)
+Building fMRI data dicts …
+   ventral: 18378 voxels
+  parietal: 10377 voxels
+   lateral: 13388 voxels
+        V1: 6999 voxels
+        V2: 6806 voxels
+        V3: 5438 voxels
+        V4: 2497 voxels
+   ventral: 18378 voxels
+  parietal: 10377 voxels
+   lateral: 13388 voxels
+        V1: 6999 voxels
+        V2: 6806 voxels
+        V3: 5438 voxels
+        V4: 2497 voxels
+
+============================================================
+Model: random
+============================================================
+Loading model …
+Extracting train features …
+Extracting test features …
+Ridge regression …
+  first_conv_256x256         train (2000, 8192)  test (1000, 8192)
+     ventral  alpha=1e+04       R2/NC=0.0436
+    parietal  alpha=1e+04       R2/NC=0.0326
+     lateral  alpha=1e+04       R2/NC=0.0354
+          V1  alpha=1e+03       R2/NC=0.1901
+          V2  alpha=1e+04       R2/NC=0.0865
+          V3  alpha=1e+04       R2/NC=0.0724
+          V4  alpha=1e+04       R2/NC=0.0753
+    ==================================================
+  down_64x64_end             train (2000, 16384)  test (1000, 16384)
+     ventral  alpha=1e+04       R2/NC=0.0418
+    parietal  alpha=1e+04       R2/NC=0.0306
+     lateral  alpha=1e+04       R2/NC=0.0336
+          V1  alpha=1e+03       R2/NC=0.1924
+          V2  alpha=1e+03       R2/NC=0.0816
+          V3  alpha=1e+04       R2/NC=0.0680
+          V4  alpha=1e+04       R2/NC=0.0706
+    ==================================================
+  down_32x32_end             train (2000, 16384)  test (1000, 16384)
+     ventral  alpha=1e+04       R2/NC=0.0418
+    parietal  alpha=1e+04       R2/NC=0.0306
+     lateral  alpha=1e+04       R2/NC=0.0336
+          V1  alpha=1e+03       R2/NC=0.1924
+          V2  alpha=1e+03       R2/NC=0.0816
+          V3  alpha=1e+04       R2/NC=0.0680
+          V4  alpha=1e+04       R2/NC=0.0706
+    ==================================================
+  down_16x16_end             train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+04       R2/NC=0.0402
+    parietal  alpha=1e+04       R2/NC=0.0288
+     lateral  alpha=1e+04       R2/NC=0.0318
+          V1  alpha=1e+03       R2/NC=0.1941
+          V2  alpha=1e+03       R2/NC=0.0850
+          V3  alpha=1e+03       R2/NC=0.0709
+          V4  alpha=1e+04       R2/NC=0.0670
+    ==================================================
+  down_8x8_end               train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+04       R2/NC=0.0402
+    parietal  alpha=1e+04       R2/NC=0.0288
+     lateral  alpha=1e+04       R2/NC=0.0318
+          V1  alpha=1e+03       R2/NC=0.1941
+          V2  alpha=1e+03       R2/NC=0.0850
+          V3  alpha=1e+03       R2/NC=0.0709
+          V4  alpha=1e+04       R2/NC=0.0670
+    ==================================================
+  middle_8x8                 train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+04       R2/NC=0.0402
+    parietal  alpha=1e+04       R2/NC=0.0288
+     lateral  alpha=1e+04       R2/NC=0.0318
+          V1  alpha=1e+03       R2/NC=0.1941
+          V2  alpha=1e+03       R2/NC=0.0850
+          V3  alpha=1e+03       R2/NC=0.0709
+          V4  alpha=1e+04       R2/NC=0.0670
+    ==================================================
+  logits                     train (2000, 1000)  test (1000, 1000)
+     ventral  alpha=1           R2/NC=0.0424
+    parietal  alpha=1           R2/NC=0.0251
+     lateral  alpha=1           R2/NC=0.0144
+          V1  alpha=0.1         R2/NC=0.0473
+          V2  alpha=1           R2/NC=0.0221
+          V3  alpha=1           R2/NC=0.0283
+          V4  alpha=1           R2/NC=0.0494
+    ==================================================
+  Saved outputs_eddpm/heatmap_random.png
+
+============================================================
+Model: eddpm
+============================================================
+Loading model …
+Extracting train features …
+Extracting test features …
+Ridge regression …
+  first_conv_256x256         train (2000, 8192)  test (1000, 8192)
+     ventral  alpha=1e+04       R2/NC=0.0428
+    parietal  alpha=1e+04       R2/NC=0.0307
+     lateral  alpha=1e+04       R2/NC=0.0342
+          V1  alpha=1e+03       R2/NC=0.1933
+          V2  alpha=1e+04       R2/NC=0.0846
+          V3  alpha=1e+04       R2/NC=0.0702
+          V4  alpha=1e+04       R2/NC=0.0729
+    ==================================================
+  down_64x64_end             train (2000, 16384)  test (1000, 16384)
+     ventral  alpha=1e+05       R2/NC=0.2265
+    parietal  alpha=1e+05       R2/NC=0.2023
+     lateral  alpha=1e+05       R2/NC=0.1803
+          V1  alpha=1e+04       R2/NC=0.5028
+          V2  alpha=1e+05       R2/NC=0.4256
+          V3  alpha=1e+05       R2/NC=0.4018
+          V4  alpha=1e+05       R2/NC=0.3513
+    ==================================================
+  down_32x32_end             train (2000, 16384)  test (1000, 16384)
+     ventral  alpha=1e+05       R2/NC=0.3079
+    parietal  alpha=1e+05       R2/NC=0.2703
+     lateral  alpha=1e+05       R2/NC=0.2692
+          V1  alpha=1e+05       R2/NC=0.5543
+          V2  alpha=1e+05       R2/NC=0.4993
+          V3  alpha=1e+05       R2/NC=0.4914
+          V4  alpha=1e+05       R2/NC=0.4445
+    ==================================================
+  down_16x16_end             train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+06       R2/NC=0.3851
+    parietal  alpha=1e+06       R2/NC=0.3410
+     lateral  alpha=1e+05       R2/NC=0.2961
+          V1  alpha=1e+05       R2/NC=0.4984
+          V2  alpha=1e+05       R2/NC=0.4737
+          V3  alpha=1e+05       R2/NC=0.4872
+          V4  alpha=1e+05       R2/NC=0.4406
+    ==================================================
+  down_8x8_end               train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+06       R2/NC=0.4477
+    parietal  alpha=1e+06       R2/NC=0.4106
+     lateral  alpha=1e+06       R2/NC=0.4349
+          V1  alpha=1e+05       R2/NC=0.3981
+          V2  alpha=1e+05       R2/NC=0.3756
+          V3  alpha=1e+06       R2/NC=0.4753
+          V4  alpha=1e+06       R2/NC=0.4905
+    ==================================================
+  middle_8x8                 train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+06       R2/NC=0.4165
+    parietal  alpha=1e+06       R2/NC=0.3908
+     lateral  alpha=1e+06       R2/NC=0.4504
+          V1  alpha=1e+06       R2/NC=0.3671
+          V2  alpha=1e+06       R2/NC=0.3809
+          V3  alpha=1e+06       R2/NC=0.4251
+          V4  alpha=1e+06       R2/NC=0.4384
+    ==================================================
+  logits                     train (2000, 1000)  test (1000, 1000)
+     ventral  alpha=1e+05       R2/NC=0.3622
+    parietal  alpha=1e+05       R2/NC=0.3114
+     lateral  alpha=1e+05       R2/NC=0.3698
+          V1  alpha=1e+05       R2/NC=0.1290
+          V2  alpha=1e+05       R2/NC=0.1189
+          V3  alpha=1e+05       R2/NC=0.1534
+          V4  alpha=1e+05       R2/NC=0.2183
+    ==================================================
+  Saved outputs_eddpm/heatmap_eddpm.png
+
+============================================================
+Model: eddpm_ect
+============================================================
+Loading model …
+Extracting train features …
+Extracting test features …
+Ridge regression …
+  first_conv_256x256         train (2000, 8192)  test (1000, 8192)
+     ventral  alpha=1e+04       R2/NC=0.0332
+    parietal  alpha=1e+05       R2/NC=0.0169
+     lateral  alpha=1e+04       R2/NC=0.0284
+          V1  alpha=1e+04       R2/NC=0.1876
+          V2  alpha=1e+04       R2/NC=0.0816
+          V3  alpha=1e+04       R2/NC=0.0659
+          V4  alpha=1e+04       R2/NC=0.0671
+    ==================================================
+  down_64x64_end             train (2000, 16384)  test (1000, 16384)
+     ventral  alpha=1e+05       R2/NC=0.2299
+    parietal  alpha=1e+05       R2/NC=0.2047
+     lateral  alpha=1e+05       R2/NC=0.1819
+          V1  alpha=1e+04       R2/NC=0.5201
+          V2  alpha=1e+04       R2/NC=0.4026
+          V3  alpha=1e+04       R2/NC=0.3717
+          V4  alpha=1e+05       R2/NC=0.3549
+    ==================================================
+  down_32x32_end             train (2000, 16384)  test (1000, 16384)
+     ventral  alpha=1e+05       R2/NC=0.3078
+    parietal  alpha=1e+05       R2/NC=0.2739
+     lateral  alpha=1e+05       R2/NC=0.2595
+          V1  alpha=1e+04       R2/NC=0.5038
+          V2  alpha=1e+04       R2/NC=0.4266
+          V3  alpha=1e+05       R2/NC=0.4629
+          V4  alpha=1e+05       R2/NC=0.4251
+    ==================================================
+  down_16x16_end             train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+05       R2/NC=0.3705
+    parietal  alpha=1e+05       R2/NC=0.3186
+     lateral  alpha=1e+05       R2/NC=0.3572
+          V1  alpha=1e+05       R2/NC=0.5118
+          V2  alpha=1e+05       R2/NC=0.4939
+          V3  alpha=1e+05       R2/NC=0.5138
+          V4  alpha=1e+05       R2/NC=0.4964
+    ==================================================
+  down_8x8_end               train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+05       R2/NC=0.3279
+    parietal  alpha=1e+06       R2/NC=0.3755
+     lateral  alpha=1e+05       R2/NC=0.3536
+          V1  alpha=1e+05       R2/NC=0.4407
+          V2  alpha=1e+05       R2/NC=0.4251
+          V3  alpha=1e+05       R2/NC=0.4535
+          V4  alpha=1e+05       R2/NC=0.4389
+    ==================================================
+  middle_8x8                 train (2000, 32768)  test (1000, 32768)
+     ventral  alpha=1e+06       R2/NC=0.4455
+    parietal  alpha=1e+06       R2/NC=0.4161
+     lateral  alpha=1e+06       R2/NC=0.4626
+          V1  alpha=1e+05       R2/NC=0.2958
+          V2  alpha=1e+06       R2/NC=0.3680
+          V3  alpha=1e+06       R2/NC=0.4080
+          V4  alpha=1e+06       R2/NC=0.4387
+    ==================================================
+  logits                     train (2000, 1000)  test (1000, 1000)
+     ventral  alpha=1e+05       R2/NC=0.3638
+    parietal  alpha=1e+05       R2/NC=0.3194
+     lateral  alpha=1e+05       R2/NC=0.3655
+          V1  alpha=1e+05       R2/NC=0.1332
+          V2  alpha=1e+05       R2/NC=0.1185
+          V3  alpha=1e+05       R2/NC=0.1474
+          V4  alpha=1e+05       R2/NC=0.2139
+    ==================================================
+  Saved outputs_eddpm/heatmap_eddpm_ect.png
+
+============================================================
+All done.  Score tables:
+============================================================
+
+random:
+                          V1        V2        V3        V4   ventral  parietal   lateral
+first_conv_256x256  0.190123  0.086496  0.072355  0.075287  0.043630  0.032586  0.035396
+down_64x64_end      0.192411  0.081609  0.067974  0.070560  0.041807  0.030629  0.033563
+down_32x32_end      0.192411  0.081609  0.067974  0.070560  0.041807  0.030629  0.033563
+down_16x16_end      0.194139  0.085017  0.070881  0.066976  0.040241  0.028825  0.031836
+down_8x8_end        0.194139  0.085017  0.070881  0.066976  0.040241  0.028825  0.031836
+middle_8x8          0.194139  0.085017  0.070881  0.066976  0.040241  0.028825  0.031836
+logits              0.047260  0.022085  0.028303  0.049368  0.042351  0.025093  0.014442
+
+eddpm:
+                          V1        V2        V3        V4   ventral  parietal   lateral
+first_conv_256x256  0.193262  0.084570  0.070226  0.072932  0.042836  0.030744  0.034214
+down_64x64_end      0.502847  0.425614  0.401837  0.351321  0.226521  0.202264  0.180301
+down_32x32_end      0.554300  0.499281  0.491438  0.444523  0.307922  0.270339  0.269227
+down_16x16_end      0.498393  0.473654  0.487217  0.440556  0.385137  0.341027  0.296083
+down_8x8_end        0.398078  0.375608  0.475262  0.490496  0.447700  0.410610  0.434945
+middle_8x8          0.367088  0.380856  0.425087  0.438359  0.416517  0.390779  0.450399
+logits              0.128953  0.118931  0.153404  0.218320  0.362171  0.311415  0.369751
+
+eddpm_ect:
+                          V1        V2        V3        V4   ventral  parietal   lateral
+first_conv_256x256  0.187574  0.081599  0.065873  0.067058  0.033237  0.016890  0.028406
+down_64x64_end      0.520127  0.402613  0.371712  0.354925  0.229909  0.204704  0.181898
+down_32x32_end      0.503774  0.426576  0.462862  0.425055  0.307767  0.273911  0.259527
+down_16x16_end      0.511815  0.493925  0.513841  0.496354  0.370548  0.318640  0.357225
+down_8x8_end        0.440725  0.425115  0.453525  0.438896  0.327936  0.375531  0.353629
+middle_8x8          0.295832  0.367993  0.407966  0.438741  0.445542  0.416076  0.462601
+logits              0.133220  0.118513  0.147447  0.213933  0.363791  0.319424  0.365535
+(.venv) ubuntu@ip-172-31-21-48:~/375_final_project/eddpm_nsd$ 
